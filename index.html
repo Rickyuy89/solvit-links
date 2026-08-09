@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLVIT</title>
+</head>
+
+<body style="
+  margin:0;
+  background:#0b0f17;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  text-align:center;
+">
+
+  <div>
+    <h1>SOLVIT</h1>
+
+    <p>Conectando personas con profesionales.</p>
+
+    <p id="mensaje">
+      Abriendo perfil en SOLVIT...
+    </p>
+
+    <button
+      id="abrir"
+      style="
+        margin-top:20px;
+        padding:14px 24px;
+        border:0;
+        border-radius:12px;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+      "
+    >
+      Abrir en SOLVIT
+    </button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const professionalId = params.get("id");
+
+    const boton = document.getElementById("abrir");
+    const mensaje = document.getElementById("mensaje");
+
+    if (professionalId) {
+      const deepLink =
+        "solvit://perfil-profesional?id=" +
+        encodeURIComponent(professionalId);
+
+      boton.onclick = () => {
+        window.location.href = deepLink;
+      };
+
+      // Intentar abrir SOLVIT automáticamente
+      window.location.href = deepLink;
+
+    } else {
+      mensaje.textContent = "Bienvenido a SOLVIT";
+      boton.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
