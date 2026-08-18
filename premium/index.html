@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Pago Premium · SOLVIT Connect</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); background: radial-gradient(circle at top, #0c3154 0, #061523 38%, #03080d 78%); color: #f4f8fb; }
+    main { width: min(100%, 460px); padding: 34px 26px; text-align: center; border: 1px solid rgba(90, 184, 255, .22); border-radius: 26px; background: linear-gradient(145deg, rgba(12, 31, 48, .96), rgba(4, 12, 19, .98)); box-shadow: 0 24px 70px rgba(0, 0, 0, .48); }
+    .brand { margin: 0 0 28px; color: #55b7ff; font-size: .78rem; font-weight: 800; letter-spacing: .18em; }
+    .icon { width: 76px; height: 76px; display: grid; place-items: center; margin: 0 auto 22px; border-radius: 50%; font-size: 2rem; font-weight: 900; background: rgba(85, 183, 255, .12); border: 1px solid rgba(85, 183, 255, .36); color: #55b7ff; }
+    h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 7vw, 2.25rem); line-height: 1.08; }
+    p { margin: 0; color: #b9c8d4; line-height: 1.58; }
+    .confirmation { margin-top: 18px; padding: 15px; border-radius: 16px; background: rgba(255, 255, 255, .045); color: #d9e6ef; font-size: .93rem; }
+    button { width: 100%; margin-top: 26px; padding: 15px 18px; border: 0; border-radius: 15px; cursor: pointer; background: linear-gradient(135deg, #1678d3, #55b7ff); color: #fff; font: inherit; font-weight: 800; box-shadow: 0 12px 30px rgba(23, 120, 211, .28); }
+    small { display: block; margin-top: 14px; color: #8295a4; line-height: 1.45; }
+    body[data-state="success"] .icon { color: #d7ab48; border-color: rgba(215, 171, 72, .45); background: rgba(215, 171, 72, .12); }
+    body[data-state="failure"] .icon { color: #ff8b8b; border-color: rgba(255, 139, 139, .4); background: rgba(255, 139, 139, .1); }
+  </style>
+</head>
+<body data-state="pending">
+  <main>
+    <p class="brand">SOLVIT CONNECT · PREMIUM</p>
+    <div class="icon" id="icon" aria-hidden="true">…</div>
+    <h1 id="title">Estamos confirmando tu pago</h1>
+    <p id="message">El pago quedó pendiente de confirmación.</p>
+    <p class="confirmation">La activación se confirma automáticamente dentro de SOLVIT Connect. Esta página no activa Premium por sí sola.</p>
+    <button type="button" id="close">Cerrar y volver a SOLVIT Connect</button>
+    <small>Cerrá esta ventana y abrí nuevamente SOLVIT Connect. La confirmación puede demorar unos instantes.</small>
+  </main>
+  <script>
+    (() => {
+      const state = new URLSearchParams(window.location.search).get('payment');
+      const content = {
+        success: { icon: '✓', title: 'Pago aprobado', message: 'Mercado Pago aprobó la operación.' },
+        pending: { icon: '⌛', title: 'Pago pendiente', message: 'Mercado Pago todavía está procesando la operación.' },
+        failure: { icon: '×', title: 'Pago no completado', message: 'La operación fue cancelada o no pudo completarse.' }
+      };
+      const selected = content[state] || content.pending;
+      document.body.dataset.state = content[state] ? state : 'pending';
+      document.getElementById('icon').textContent = selected.icon;
+      document.getElementById('title').textContent = selected.title;
+      document.getElementById('message').textContent = selected.message;
+      document.getElementById('close').addEventListener('click', () => window.close());
+    })();
+  </script>
+</body>
+</html>
